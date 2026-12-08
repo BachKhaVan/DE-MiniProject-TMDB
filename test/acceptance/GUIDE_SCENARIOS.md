@@ -1,5 +1,14 @@
 # Mage Integration — chỉ chạy trên DB cô lập, bằng pipeline thật
 
+## Bổ sung Data Quality
+
+Các pipeline movies/credits giờ gọi `mage_pipeline/utils/data_quality_rule_engine.py` theo metadata `mage_pipeline/metadata/data_quality_rules.yaml`.
+
+- Trước demo, xác nhận rule `MOVIES_RELEASE_DATE_REQUIRED` có `enabled: false`.
+- Mo Ops Console port 8502, chon AI Rule Advisor, xuat draft va phe duyet.
+- Sau phê duyệt, metadata được cập nhật atomic và lần chạy Mage mới tự đọc rule.
+- Chạy lại trên DB test isolated; quan sat `control.etl_rejects` va dashboard.
+
 > Hướng dẫn hiện hành: [HUONG_DAN_CHAY_TEST.md](../HUONG_DAN_CHAY_TEST.md). Snapshot after hiện bắt buộc --run-status và --mage-log; không chỉ run ID.
 
 **Không dùng `docker compose up` tại root trong lúc test integration. Không chạy incremental trên database `warehouse` demo.** Chỉ mở `http://127.0.0.1:16789` (port test), không phải cổng `6789` của ứng dụng chính.

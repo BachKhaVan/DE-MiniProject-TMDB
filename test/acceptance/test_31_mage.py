@@ -17,8 +17,8 @@ for key,(fn,cols,_) in SOURCES.items():
 for key,title in [('MG04','Movies: khóa id không null hoặc trùng trong file nguồn'),('MG05','Credits: khóa movie_id không null hoặc trùng trong file nguồn'),('MG06','Movie release_date parse được hoặc được ghi nhận coerce'),('MG07','Các trường JSON phim đúng cú pháp hoặc ghi nhận bất thường'),('MG08','Quan hệ CSV movies và credits hai chiều')]:
  register(key,'3.1',title,'Phân tích nguồn và ghi lại số liệu/bất thường; không giả định dữ liệu hoàn hảo',category='Kiểm tra độ bền',steps='Đọc CSV nguồn, thống kê và lấy tối đa 10 mẫu có thứ tự',observation=True)
 STATIC={
- 'MG09':('mage_pipeline/transformers/clean_movies_data.py','drop_duplicates','dropna',"to_datetime"),
- 'MG10':('mage_pipeline/transformers/clean_credits_data.py','drop_duplicates','dropna'),
+ 'MG09':('mage_pipeline/transformers/clean_movies_data.py','execute_rule_engine','movies'),
+ 'MG10':('mage_pipeline/transformers/clean_credits_data.py','execute_rule_engine','credits'),
  'MG11':('mage_pipeline/data_exporters/export_movies_to_postgres.py','if_exists=\'replace\''),
  'MG12':('mage_pipeline/data_exporters/export_credits_to_postgres.py','if_exists=\'replace\''),
  'MG13':('mage_pipeline/data_exporters/export_incremental_stage.py','if_exists=\'append\''),
@@ -112,6 +112,7 @@ def test_mage_implementation(case_id,request):
     # Inspect actual call/string nodes; comments, quote style and whitespace are irrelevant.
     calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call)]
     methods={n.func.attr for n in calls if isinstance(n.func,ast.Attribute)}
+    names={n.id for n in ast.walk(tree) if isinstance(n,ast.Name)}
     strings=[n.value for n in ast.walk(tree) if isinstance(n,ast.Constant) and isinstance(n.value,str)]
     export_specs={'MG11':('stage','stg_tmdb_movies','replace'),
                   'MG12':('stage','stg_tmdb_credits','replace'),
@@ -129,7 +130,7 @@ def test_mage_implementation(case_id,request):
         missing=[] if matching else [f'export(df, {schema}, {table}, if_exists={mode})']
         if case_id=='MG15' and not any(x.get('unique_conflict_method')=='UPDATE' for x in matching):missing.append('unique_conflict_method=UPDATE')
     else:
-        missing=[t for t in tokens if t not in methods and not any(t in s for s in strings)]
+        missing=[t for t in tokens if t not in methods and t not in names and not any(t in s for s in strings)]
     record(request,{'source':filename,'present_tokens':[t for t in tokens if t not in missing],'missing_tokens':missing},note='Bằng chứng tĩnh, không chứng minh pipeline đã chạy')
     assert not missing, f'Mã nguồn không còn chứa quy tắc được kiểm tra: {missing}'
 
@@ -145,9 +146,10 @@ def test_pipeline_risks(case_id,request):
         if not p.is_file():blocked('Thiếu metadata '+fn)
         blocks={b['uuid']:b for b in yaml.safe_load(p.read_text(encoding='utf8'))['blocks']}
         if case_id=='MG17':
-            expected={'clean_movies_data':['load_tmdb_movies'],
+            expected={'create_etl_run_context':[],
+                'clean_movies_data':['load_tmdb_movies','create_etl_run_context'],
                 'export_movies_to_postgres':['clean_movies_data'],
-                'clean_credits_data':['load_tmdb_credits'],
+                'clean_credits_data':['load_tmdb_credits','create_etl_run_context'],
                 'export_credits_to_postgres':['clean_credits_data']}
             errors=[f'{k}: upstream={blocks.get(k,{}).get("upstream_blocks")}' for k,v in expected.items() if blocks.get(k,{}).get('upstream_blocks')!=v]
         else:

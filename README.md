@@ -1,5 +1,23 @@
 # TMDB 5000 — Movie Data Warehouse & BI Analytics
 
+## Metadata-Driven Data Quality & ETL Observability
+
+Phan mo rong nay bo sung Rule Engine cho Mage, AI Rule Advisor va Dashboard quan sat ETL ma khong thay doi schema DDS/dbt/Power BI.
+
+- Metadata: [data_quality_rules.yaml](mage_pipeline/metadata/data_quality_rules.yaml)
+- Rule Engine: [data_quality_rule_engine.py](mage_pipeline/utils/data_quality_rule_engine.py)
+- Migration audit: [001_control_observability.sql](postgres/migrations/001_control_observability.sql)
+- Ops Console: [ops_console/app.py](ops_console/app.py)
+- Thiet ke Metadata: [DATA_QUALITY_METADATA_DESIGN.md](docs/DATA_QUALITY_METADATA_DESIGN.md)
+- Huong dan Observability: [ETL_OBSERVABILITY_GUIDE.md](docs/ETL_OBSERVABILITY_GUIDE.md)
+
+Khoi dong Ops Console:
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r .\ops_console\requirements.txt
+& .\.venv\Scripts\python.exe -m streamlit run .\ops_console\app.py --server.port 8502
+```
+
 Mini project của **Nhóm 5** về phân tích hiệu quả tài chính và đặc điểm khán giả của các tác phẩm điện ảnh. Hệ thống sử dụng **Mage.ai → PostgreSQL → dbt → Power BI**, với mô hình kho dữ liệu gồm **7 Dimension, 4 Bridge và 1 Fact**.
 
 **Cập nhật tài liệu: 16/11/2026.** Repository đã có pipeline ingestion, transformation, dashboard Power BI bốn trang và bộ kiểm thử nghiệm thu. Generative AI chưa triển khai. Các kết quả kiểm thử bên dưới là bằng chứng đã lưu của từng lượt chạy, không phải tuyên bố mọi yêu cầu đã đạt.

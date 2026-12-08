@@ -41,7 +41,7 @@ blocks:
     file_source:
       path: data_loaders/load_new_batch.py
   downstream_blocks:
-  - export_incremental_stage
+  - apply_incremental_quality_rules
   executor_config: null
   executor_type: local_python
   has_callback: false
@@ -54,6 +54,25 @@ blocks:
   upstream_blocks:
   - get_watermark
   uuid: load_new_batch
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: transformers/apply_incremental_quality_rules.py
+  downstream_blocks:
+  - export_incremental_stage
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: apply_incremental_quality_rules
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_new_batch
+  uuid: apply_incremental_quality_rules
 - all_upstream_blocks_executed: true
   color: null
   configuration:
@@ -71,7 +90,7 @@ blocks:
   timeout: null
   type: data_exporter
   upstream_blocks:
-  - load_new_batch
+  - apply_incremental_quality_rules
   uuid: export_incremental_stage
 cache_block_output_in_memory: false
 callbacks: []
