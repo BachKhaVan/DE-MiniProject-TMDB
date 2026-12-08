@@ -1,0 +1,70 @@
+﻿      table_name       |      column_name       |     data_type     
+-----------------------+------------------------+-------------------
+ bridge_movie_company  | movie_sk               | integer
+ bridge_movie_company  | company_sk             | integer
+ bridge_movie_company  | weight_factor          | numeric
+ bridge_movie_country  | movie_sk               | integer
+ bridge_movie_country  | country_sk             | integer
+ bridge_movie_country  | weight_factor          | numeric
+ bridge_movie_genre    | movie_sk               | integer
+ bridge_movie_genre    | genre_sk               | integer
+ bridge_movie_genre    | weight_factor          | numeric
+ bridge_movie_keyword  | movie_sk               | integer
+ bridge_movie_keyword  | keyword_sk             | integer
+ country_region        | country_code           | character varying
+ country_region        | region                 | character varying
+ dim_company           | company_sk             | integer
+ dim_company           | company_nk             | integer
+ dim_company           | company_name           | character varying
+ dim_country           | country_sk             | integer
+ dim_country           | country_code           | character varying
+ dim_country           | country_name           | character varying
+ dim_country           | region                 | character varying
+ dim_date              | date_sk                | integer
+ dim_date              | full_date              | date
+ dim_date              | day                    | integer
+ dim_date              | month                  | integer
+ dim_date              | month_name             | character varying
+ dim_date              | quarter                | integer
+ dim_date              | year                   | integer
+ dim_date              | decade                 | character varying
+ dim_genre             | genre_sk               | integer
+ dim_genre             | genre_nk               | integer
+ dim_genre             | genre_name             | character varying
+ dim_keyword           | keyword_sk             | integer
+ dim_keyword           | keyword_nk             | integer
+ dim_keyword           | keyword_name           | character varying
+ dim_keyword           | theme_group            | character varying
+ dim_language          | language_sk            | integer
+ dim_language          | language_nk            | character varying
+ dim_language          | language_name          | character varying
+ dim_language          | language_group         | character varying
+ dim_movie             | movie_sk               | integer
+ dim_movie             | movie_nk               | integer
+ dim_movie             | title                  | text
+ dim_movie             | original_title         | text
+ dim_movie             | status                 | character varying
+ dim_movie             | runtime_band           | character varying
+ dim_movie             | budget_band            | character varying
+ dim_movie             | country_count          | integer
+ dim_movie             | country_type           | character varying
+ fact_movie            | movie_sk               | integer
+ fact_movie            | date_sk                | integer
+ fact_movie            | language_sk            | integer
+ fact_movie            | budget                 | numeric
+ fact_movie            | revenue                | numeric
+ fact_movie            | profit                 | numeric
+ fact_movie            | roi                    | numeric
+ fact_movie            | runtime                | numeric
+ fact_movie            | popularity             | numeric
+ fact_movie            | vote_average           | numeric
+ fact_movie            | vote_count             | integer
+ fact_movie            | is_finance_valid       | integer
+ fact_movie            | is_revenue_over_budget | integer
+ fact_movie            | movie_count            | integer
+ keyword_theme_mapping | keyword_name           | character varying
+ keyword_theme_mapping | theme_group            | character varying
+ language_name_mapping | language_nk            | character varying
+ language_name_mapping | language_name          | character varying
+(66 rows)
+

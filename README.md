@@ -1,5 +1,24 @@
 # TMDB 5000 — Movie Data Warehouse và Business Intelligence
 
+## Metadata-Driven Data Quality & ETL Observability
+
+Phan mo rong nay bo sung Rule Engine cho Mage, AI Rule Advisor va Dashboard quan sat ETL ma khong thay doi schema DDS/dbt/Power BI.
+
+- Metadata: [data_quality_rules.yaml](mage_pipeline/metadata/data_quality_rules.yaml)
+- Rule Engine: [data_quality_rule_engine.py](mage_pipeline/utils/data_quality_rule_engine.py)
+- Migration audit: [001_control_observability.sql](postgres/migrations/001_control_observability.sql)
+- Ops Console: [ops_console/app.py](ops_console/app.py)
+- Thiet ke Metadata: [DATA_QUALITY_METADATA_DESIGN.md](docs/DATA_QUALITY_METADATA_DESIGN.md)
+- Huong dan Observability: [ETL_OBSERVABILITY_GUIDE.md](docs/ETL_OBSERVABILITY_GUIDE.md)
+
+Khoi dong Ops Console:
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r .\ops_console\requirements.txt
+& .\.venv\Scripts\python.exe -m streamlit run .\ops_console\app.py --server.port 8502
+```
+
+Mini project của **Nhóm 5** về phân tích hiệu quả tài chính và đặc điểm khán giả của các tác phẩm điện ảnh. Hệ thống sử dụng **Mage.ai → PostgreSQL → dbt → Power BI**, với mô hình kho dữ liệu gồm **7 Dimension, 4 Bridge và 1 Fact**.
 Repository của **Nhóm 5** triển khai pipeline dữ liệu và dashboard phân tích hiệu quả tài chính điện ảnh trên bộ dữ liệu TMDB 5000.
 
 **Luồng tổng:** `CSV TMDB -> Mage.ai -> PostgreSQL stage -> dbt staging/dds -> Power BI`

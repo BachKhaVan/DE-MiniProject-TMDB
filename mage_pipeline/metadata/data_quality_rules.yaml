@@ -1,0 +1,166 @@
+metadata_schema_version: "1.0"
+
+datasets:
+  movies:
+    description: "Quy tac chat luong cho du lieu phim TMDB"
+    rules:
+      - rule_id: "MOVIES_FULL_ROW_DEDUPLICATE"
+        rule_code: "DEDUPLICATE_FULL_ROW"
+        version: 1
+        enabled: true
+        approval_status: "ACTIVE"
+        priority: 10
+        dataset: "movies"
+        fields: []
+        expression:
+          operator: "DEDUPLICATE"
+          scope: "FULL_ROW"
+          keep: "FIRST"
+        parameters:
+          scope: "FULL_ROW"
+          keep: "FIRST"
+        severity: "WARNING"
+        on_success: "KEEP"
+        on_failure: "QUARANTINE"
+        expected_type: "dataframe"
+        description: "Loai bo cac ban ghi lap day du, giong hanh vi drop_duplicates() cu."
+        rationale: "Bao toan hanh vi full-load hien tai va khong deduplicate theo id."
+        created_by: "migration"
+        approved_by: "technical-lead"
+        created_at: "2026-12-04"
+        approved_at: "2026-12-04"
+
+      - rule_id: "MOVIES_REQUIRED_ID_TITLE"
+        rule_code: "REQUIRED_ID_TITLE"
+        version: 1
+        enabled: true
+        approval_status: "ACTIVE"
+        priority: 20
+        dataset: "movies"
+        fields: ["id", "title"]
+        expression:
+          operator: "AND"
+          operands:
+            - operator: "IS_NOT_NULL"
+              field: "id"
+            - operator: "IS_NOT_NULL"
+              field: "title"
+        parameters:
+          subset: ["id", "title"]
+        severity: "ERROR"
+        on_success: "KEEP"
+        on_failure: "QUARANTINE"
+        expected_type: "scalar"
+        description: "Loai bo ban ghi thieu id hoac title."
+        rationale: "Bao toan dropna(subset=['id', 'title']) cua transformer cu."
+        created_by: "migration"
+        approved_by: "technical-lead"
+        created_at: "2026-12-04"
+        approved_at: "2026-12-04"
+
+      - rule_id: "MOVIES_RELEASE_DATE_PARSE"
+        rule_code: "PARSE_RELEASE_DATE"
+        version: 1
+        enabled: true
+        approval_status: "ACTIVE"
+        priority: 30
+        dataset: "movies"
+        fields: ["release_date"]
+        expression:
+          operator: "PARSE_DATETIME"
+          field: "release_date"
+          parameters:
+            format: "AUTO"
+            errors: "COERCE"
+            target_type: "datetime"
+        parameters:
+          format: "AUTO"
+          errors: "COERCE"
+          target_type: "datetime"
+        severity: "WARNING"
+        on_success: "NORMALIZE_KEEP"
+        on_failure: "WARNING_KEEP"
+        expected_type: "datetime"
+        description: "Ep release_date thanh datetime va chuyen gia tri sai thanh NULL."
+        rationale: "Bao toan pd.to_datetime(..., errors='coerce') va giu ban ghi."
+        created_by: "migration"
+        approved_by: "technical-lead"
+        created_at: "2026-12-04"
+        approved_at: "2026-12-04"
+
+      - rule_id: "MOVIES_RELEASE_DATE_REQUIRED"
+        rule_code: "REQUIRED_DATE"
+        version: 1
+        enabled: false
+        approval_status: "DISABLED"
+        priority: 40
+        dataset: "movies"
+        fields: ["release_date"]
+        expression:
+          operator: "IS_NOT_NULL"
+          field: "release_date"
+        parameters:
+          required: true
+        severity: "ERROR"
+        on_success: "KEEP"
+        on_failure: "QUARANTINE"
+        expected_type: "datetime"
+        description: "Phim bat buoc phai co ngay phat hanh hop le."
+        rationale: "Rule demo; chi kich hoat sau khi duoc phe duyet."
+        created_by: "migration"
+        approved_by: null
+        created_at: "2026-12-04"
+        approved_at: null
+
+  credits:
+    description: "Quy tac chat luong cho du lieu credit TMDB"
+    rules:
+      - rule_id: "CREDITS_FULL_ROW_DEDUPLICATE"
+        rule_code: "DEDUPLICATE_FULL_ROW"
+        version: 1
+        enabled: true
+        approval_status: "ACTIVE"
+        priority: 10
+        dataset: "credits"
+        fields: []
+        expression:
+          operator: "DEDUPLICATE"
+          scope: "FULL_ROW"
+          keep: "FIRST"
+        parameters:
+          scope: "FULL_ROW"
+          keep: "FIRST"
+        severity: "WARNING"
+        on_success: "KEEP"
+        on_failure: "QUARANTINE"
+        expected_type: "dataframe"
+        description: "Loai bo cac dong credits lap day du."
+        rationale: "Bao toan drop_duplicates() cua transformer cu."
+        created_by: "migration"
+        approved_by: "technical-lead"
+        created_at: "2026-12-04"
+        approved_at: "2026-12-04"
+
+      - rule_id: "CREDITS_REQUIRED_MOVIE_ID"
+        rule_code: "REQUIRED_MOVIE_ID"
+        version: 1
+        enabled: true
+        approval_status: "ACTIVE"
+        priority: 20
+        dataset: "credits"
+        fields: ["movie_id"]
+        expression:
+          operator: "IS_NOT_NULL"
+          field: "movie_id"
+        parameters:
+          subset: ["movie_id"]
+        severity: "ERROR"
+        on_success: "KEEP"
+        on_failure: "QUARANTINE"
+        expected_type: "scalar"
+        description: "Loai bo credit thieu movie_id."
+        rationale: "Bao toan dropna(subset=['movie_id']) cua transformer cu."
+        created_by: "migration"
+        approved_by: "technical-lead"
+        created_at: "2026-12-04"
+        approved_at: "2026-12-04"

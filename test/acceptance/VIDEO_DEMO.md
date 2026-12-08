@@ -1,5 +1,14 @@
 # Kịch bản quay video nghiệm thu — TMDB 3.1–3.4
 
+## Kịch bản bổ sung Data Quality
+
+1. Mở Metadata và Ops Console; chứng minh rule release date đang DISABLED.
+2. Nhập yêu cầu bắt buộc ngày phát hành; lưu DRAFT và validate.
+3. Phê duyệt, chuyển ACTIVE và ghi lại thay đổi Metadata.
+4. Chạy lại pipeline trên DB test isolated; so sánh Stage và `control.etl_rejects`.
+5. Disable rule, chạy lại và chứng minh bản ghi trở lại Stage, trong khi lịch sử quarantine cũ được giữ.
+6. Mở ETL Monitoring và đối chiếu run, số dòng, rule result và watermark.
+
 Giữ video trung thực: chỉ nói “đã kiểm chứng” khi có runtime + đường dẫn report; với `FAIL` giải thích lỗi đã quan sát; với `BLOCKED` nêu rõ cần thao tác gì. Thời lượng tùy bài, không bịa kết quả. Chuẩn bị PowerShell tại gốc repository; không quay terminal khi nhập password hoặc file `.env`/`profiles.yml`/`io_config.yaml`.
 
 **Link video chính thức:** [Thư mục video demo trên Google Drive](https://drive.google.com/drive/folders/1x6fNNB01GWwsOE6fa5XxfcngMb8h902G?usp=sharing). Chuẩn bị môi trường theo [hướng dẫn test, phần 10](../HUONG_DAN_CHAY_TEST.md); các cảnh dưới dùng DB test cô lập đã nạp/build thành công. Nếu quay PBIX kết nối DB chính, chạy SQL readonly với `.env` đúng nguồn theo phần 10.5, không so với DB test.

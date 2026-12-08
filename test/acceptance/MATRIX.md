@@ -1,5 +1,13 @@
 # Ma trận kiểm thử theo đề và báo cáo
 
+## DQ / Observability mở rộng
+
+| ID | Mục | Loại | Kiểm tra | Trạng thái hiện tại |
+|---|---|---|---|---|
+| DQ01-DQ18 | Metadata/Rule Engine | Unit/Acceptance | Load schema, duplicate, required, parse date, quarantine, reconciliation | Chạy unit local |
+| ETL01-ETL10 | Control audit/Monitoring | Integration | Run history, dataset/rule stats, quarantine, watermark, failure | BLOCKED cho đến khi có DB/Mage isolated |
+| TC01-TC07 | Full/Incremental demo | Integration | Active/disabled rule, stage/quarantine, upsert, replay | BLOCKED cho đến khi có môi trường isolated và Mage run |
+
 Nguồn: 2627.Yêu cầu_unlocked.pdf (3 trang); BaoCao_TongHop_TMDB_Nhom5.docx.pdf (88 trang).
 Đây là danh mục coverage, không phải kết quả chạy. Xem hướng dẫn ../HUONG_DAN_CHAY_TEST.md.
 AI chưa triển khai; UI/Refresh/DAX không được suy ra từ PBIX. Sản phẩm nộp/video cần rà thủ công theo mục 4 đề.
