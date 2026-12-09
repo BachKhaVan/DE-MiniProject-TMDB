@@ -198,7 +198,71 @@ Nếu dùng môi trường test DB `55432`, PBIX phải dùng source DB test đ�
 
 PBIX mở được không chứng minh Refresh thành công, vì file có thể chứa dữ liệu Import cũ. Hướng dẫn chi tiết tại [powerbi_dashboard/README.md](powerbi_dashboard/README.md).
 
-## 8. Chạy test nhanh
+## 8. Chạy hai ứng dụng AI (tùy chọn)
+
+Cả hai ứng dụng dùng cấu hình LLM trong `.env` ở thư mục gốc. Cấu hình ít nhất một nhà cung cấp:
+
+```dotenv
+# Dùng Groq (mặc định nếu có khóa Groq)
+GROQ_API_KEY=khoa_groq_cua_ban
+
+# Hoặc chọn Gemini
+# LLM_PROVIDER=gemini
+# GEMINI_API_KEY=khoa_gemini_cua_ban
+```
+
+Không commit `.env` hoặc chia sẻ khóa API. Sau khi đổi provider/khóa, khởi động lại ứng dụng. Chỉ gửi tới LLM dữ liệu được phép chia sẻ.
+
+### 8.1. AI Companion — phân tích KPI, biểu đồ và hỏi đáp dữ liệu
+
+Chỉ chạy sau khi PostgreSQL đã có dữ liệu DDS từ bước `dbt build` ở trên. Mở một PowerShell tại thư mục gốc:
+
+```powershell
+if (-not (Test-Path .\.venv_ai\Scripts\python.exe)) {
+    py -3.12 -m venv .venv_ai
+}
+
+$aiPy = (Resolve-Path .\.venv_ai\Scripts\python.exe).Path
+& $aiPy -m pip install -r .\ai_assistant\requirements.txt
+& $aiPy -m streamlit run .\ai_assistant\app.py
+```
+
+Mở <http://localhost:8501>. Dùng tab **Tóm tắt KPI**, **Giải thích xu hướng** hoặc **Hỏi đáp dữ liệu**; dừng ứng dụng bằng `Ctrl+C`.
+
+### 8.2. AI Rule Advisor — đề xuất rule chất lượng dữ liệu
+
+Ứng dụng này đọc `data/raw/tmdb_5000_movies.csv` và `data/raw/tmdb_5000_credits.csv`. Để lưu/duyệt rule và dùng tab giám sát, cần PostgreSQL đang chạy cùng các bảng `control` từ migration observability. Nếu migration chưa được áp dụng, chạy một lần:
+
+```powershell
+docker compose cp .\postgres\migrations\001_control_observability.sql postgres:/tmp/001_control_observability.sql
+docker compose exec postgres psql -U labuser -d warehouse -f /tmp/001_control_observability.sql
+```
+
+Ops Console chạy trên Windows host, vì vậy cần cấu hình kết nối PostgreSQL với `localhost` (không dùng host Docker `postgres`). Tạo `mage_pipeline/io_config.ops.yaml` với thông tin database tương ứng:
+
+```yaml
+version: 0.1.1
+default:
+  POSTGRES_CONNECT_TIMEOUT: 10
+  POSTGRES_DBNAME: warehouse
+  POSTGRES_SCHEMA: stage
+  POSTGRES_USER: labuser
+  POSTGRES_PASSWORD: "mat_khau_giong_.env"
+  POSTGRES_HOST: localhost
+  POSTGRES_PORT: 5432
+```
+
+Không commit file cấu hình này. Mở PowerShell khác tại thư mục gốc và chạy:
+
+```powershell
+$env:TMDB_OPS_IO_CONFIG = (Resolve-Path .\mage_pipeline\io_config.ops.yaml).Path
+& .\.venv\Scripts\python.exe -m pip install -r .\ops_console\requirements.txt
+& .\.venv\Scripts\python.exe -m streamlit run .\ops_console\app.py --server.port 8502
+```
+
+Mở <http://localhost:8502>, chọn tab **Cố vấn quy tắc AI**, chọn `movies` hoặc `credits`, nhập yêu cầu rồi bấm **Đề xuất quy tắc**. Rule mới chỉ là `DRAFT` và chưa được áp dụng; cần kiểm tra, lưu, xác nhận và phê duyệt thủ công trước khi Mage dùng rule. Dừng ứng dụng bằng `Ctrl+C`. Hướng dẫn chi tiết: [AI console.md](ops_console/AI%20console.md) và [AI Companion README](ai_assistant/README.md).
+
+## 9. Chạy test nhanh
 
 Kiểm tra database chính ở chế độ chỉ đọc:
 
@@ -227,7 +291,7 @@ Chỉ dùng `--snapshot full` khi vừa hoàn thành Full Load và chưa chạy 
 
 Nếu không chắc database đang ở trạng thái nào, không dùng `--snapshot full`.
 
-## 9. Chạy test trên môi trường cô lập
+## 10. Chạy test trên môi trường cô lập
 
 Môi trường test dùng PostgreSQL `55432` và Mage `16789`, không dùng stack chính để tạo kịch bản lỗi.
 
@@ -256,7 +320,7 @@ Mở Mage test tại `http://127.0.0.1:16789`, chạy `tmdb_ingestion`, sau đó
 
 Để kiểm replay, batch mới, batch rỗng hoặc lỗi exporter, đọc phần scenarios trong [test/HUONG_DAN_CHAY_TEST.md](test/HUONG_DAN_CHAY_TEST.md). Luôn dùng pipeline Mage thật và lưu run ID/run log, không chỉ gọi hàm Python rồi coi là evidence.
 
-## 10. Kiểm tra kết quả
+## 11. Kiểm tra kết quả
 
 Kết quả nằm dưới `test/results/acceptance_<UTC>_<id>/`.
 
@@ -277,7 +341,7 @@ Report chính cần đọc:
 
 SQL tham chiếu không tự chứng minh DAX hoặc thao tác trên Power BI đã đúng.
 
-## 11. Thứ tự ghi evidence/release
+## 12. Thứ tự ghi evidence/release
 
 1. Lưu log Mage Full Load.
 2. Lưu output `dbt build` và `dbt docs generate`.
