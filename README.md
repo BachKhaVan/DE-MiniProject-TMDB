@@ -12,7 +12,7 @@ Phần mở rộng này bổ sung Rule Engine cho Mage, AI Rule Advisor và Dash
 - Thiet ke Metadata: [DATA_QUALITY_METADATA_DESIGN.md](docs/DATA_QUALITY_METADATA_DESIGN.md)
 - Huong dan Observability: [ETL_OBSERVABILITY_GUIDE.md](docs/ETL_OBSERVABILITY_GUIDE.md)
 
-Khoi dong Ops Console:
+Khởi động Ops Console:
 
 ```powershell
 & .\.venv\Scripts\python.exe -m pip install -r .\ops_console\requirements.txt
@@ -25,10 +25,8 @@ Repository của **Nhóm 5** triển khai pipeline dữ liệu và dashboard ph�
 <<<<<<< HEAD
 **Luồng tổng:** `CSV TMDB -> Mage.ai -> PostgreSQL stage -> dbt staging/dds -> Power BI`
 =======
-**Cập nhật tài liệu: 09/12/2026.** Repository có pipeline ingestion/transformation, dashboard Power BI bốn trang, AI Companion và AI Rule Advisor trong Ops Console. AI Rule Advisor dùng LLM để đề xuất rule metadata cho `movies`/`credits`; rule luôn bắt đầu ở trạng thái `DRAFT`, tắt cho đến khi được người dùng kiểm tra và phê duyệt. Việc có tính năng này không tự chứng minh mọi yêu cầu Generative AI đã đạt; các kết quả kiểm thử bên dưới là bằng chứng của từng lượt chạy, không phải tuyên bố mọi yêu cầu đã hoàn thành.
->>>>>>> f46db54 (docs: document AI rule advisor)
 
-> Nếu cô/anh chấm lần đầu, hãy mở [HUONG_DAN_CHAY_TONG_QUAT.md](HUONG_DAN_CHAY_TONG_QUAT.md). File này chỉ trình bày thứ tự chạy hệ thống, không cần tra từng README của Mage/dbt/Power BI.
+> Nếu chấm lần đầu, hãy mở [HUONG_DAN_CHAY_TONG_QUAT.md](HUONG_DAN_CHAY_TONG_QUAT.md). File này chỉ trình bày thứ tự chạy hệ thống, không cần tra từng README của Mage/dbt/Power BI.
 
 ## 1. Sản phẩm bàn giao
 
@@ -59,7 +57,7 @@ Repository của **Nhóm 5** triển khai pipeline dữ liệu và dashboard ph�
 | Ma trận yêu cầu và test cases | [MATRIX.md](test/acceptance/MATRIX.md) |
 | Kiểm tra Power BI thủ công | [CHECKLIST_POWERBI.md](test/acceptance/CHECKLIST_POWERBI.md) |
 | Kịch bản quay demo | [VIDEO_DEMO.md](test/acceptance/VIDEO_DEMO.md) |
->>>>>>> f46db54 (docs: document AI rule advisor)
+
 
 Dashboard có 4 trang:
 
@@ -86,7 +84,7 @@ Các trang Dashboard, mốc KPI và quy tắc phân bổ được mô tả trong
 | 3.3 — Data Warehouse | DDS có grain một dòng/phim, constraints, Unknown members và trọng số Bridge | Lượt integration gần nhất đã lưu đạt 43 PASS trong section 33; không suy rộng thành toàn bộ project PASS |
 | 3.4 — Power BI | PBIX, semantic model, DAX và 4 trang dashboard; SQL tham chiếu, comparator 6 KPI | Refresh, filter context, drill-down, relationships và Q1–Q8 cần bằng chứng Desktop cùng snapshot |
 | 3.5 — Generative AI | AI Companion hỗ trợ phân tích KPI/biểu đồ và hỏi đáp dữ liệu; Ops Console có AI Rule Advisor đề xuất rule metadata cho `movies`/`credits` ở trạng thái DRAFT, cần người dùng kiểm tra và phê duyệt | Không suy ra toàn bộ AI01–AI04 đã đạt chỉ từ việc có tính năng. Cần đối chiếu từng yêu cầu với acceptance case và lưu bằng chứng runtime phù hợp |
->>>>>>> f46db54 (docs: document AI rule advisor)
+
 
 **Mô hình DDS:**
 
@@ -209,7 +207,6 @@ Luồng test tạo report tại `test/results/acceptance_<UTC>_<id>/`. Không t�
 ## 6. Giới hạn cần trình bày
 
 <<<<<<< HEAD
-- Generative AI 3.5 **chưa triển khai** và không được trình bày là đã hoàn thành.
 - Incremental hiện mô phỏng batch CSV, có upsert theo `id` và cập nhật watermark sau exporter; loader chưa lọc bản ghi theo LSET/CET.
 - PBIX có thể chứa snapshot Import cũ; Refresh, tương tác và kết quả DAX cần evidence trên cùng nguồn/snapshot/filter.
 - Một số mapping country/keyword/language có fallback; dữ liệu TMDB là snapshot nên năm phát hành không nhất thiết là năm ghi nhận doanh thu.
@@ -237,4 +234,4 @@ Video demo chính thức được nhóm lưu tại [Google Drive](https://drive.
 Không dùng `docker compose down -v` để sửa lỗi kết nối. `isolation.py down` cũng xóa volume **test**; muốn giữ dữ liệu để tiếp tục demo/test thì chỉ dừng container.
 
 Nhóm tích hợp qua `develop`, làm việc trên `feat/<phạm-vi>-<tên>` và mở pull request theo quy ước nhóm. Việc chỉnh tài liệu không tự thực hiện commit/push hoặc thay đổi dữ liệu.
->>>>>>> f46db54 (docs: document AI rule advisor)
+
