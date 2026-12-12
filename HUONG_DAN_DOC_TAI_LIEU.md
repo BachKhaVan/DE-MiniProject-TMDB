@@ -8,7 +8,7 @@ Tài liệu này giúp giảng viên xác định thứ tự xem sản phẩm, v
 
 | Thứ tự | Tài liệu / sản phẩm | Nội dung cần xem |
 |---|---|---|
-| **1** | [Báo cáo tổng hợp](docs/reports/BaoCao_TongHop_TMDB_Nhom5.pdf) | Dataset, bài toán, kiến trúc, mô hình dữ liệu, triển khai, kết quả và phạm vi hoàn thành |
+| **1** | [Báo cáo tổng hợp](<docs/reports/Nhom 5_BaoCao_TongHop_TMDB.pdf>) | Dataset, bài toán, kiến trúc, mô hình dữ liệu, triển khai, kết quả và phạm vi hoàn thành |
 | **2** | [Thư mục video demo](https://drive.google.com/drive/folders/1x6fNNB01GWwsOE6fa5XxfcngMb8h902G?usp=sharing) | Minh họa vận hành pipeline, chuyển đổi dữ liệu, kiểm thử và thao tác Power BI |
 | **3** | [Dashboard PDF](docs/diagrams/TMDB_Movie_Dashboard.pdf) | Xem nhanh các trang báo cáo mà không cần mở Power BI Desktop |
 | **4** | [Dashboard Power BI (.pbix)](powerbi_dashboard/TMDB_Movie_Dashboard.pbix) | Mở mô hình và dashboard tương tác, xem các bộ lọc và measures |

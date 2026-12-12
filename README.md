@@ -35,7 +35,7 @@ Repository của **Nhóm 5** triển khai pipeline dữ liệu và dashboard ph�
 <<<<<<< HEAD
 | Dashboard tương tác | [powerbi_dashboard/TMDB_Movie_Dashboard.pbix](powerbi_dashboard/TMDB_Movie_Dashboard.pbix) |
 | Bản PDF dashboard | [docs/diagrams/TMDB_Movie_Dashboard.pdf](docs/diagrams/TMDB_Movie_Dashboard.pdf) |
-| Báo cáo tổng hợp | [docs/reports/BaoCao_TongHop_TMDB_Nhom5.pdf](docs/reports/BaoCao_TongHop_TMDB_Nhom5.pdf) |
+| Báo cáo tổng hợp | [Báo cáo tổng hợp](<docs/reports/Nhom 5_BaoCao_TongHop_TMDB.pdf>) |
 | Phụ lục công thức DAX | [docs/reports/Phu_luc_C_60_DAX.pdf](docs/reports/Phu_luc_C_60_DAX.pdf) |
 | Phụ lục kiểm chứng SQL-Power BI | [docs/reports/Phu_luc_D_Kiem_chung_PostgreSQL_PowerBI.pdf](docs/reports/Phu_luc_D_Kiem_chung_PostgreSQL_PowerBI.pdf) |
 | Data Contract / mô hình dữ liệu | [Schema_Report.md](Schema_Report.md) |
